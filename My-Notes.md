@@ -16,3 +16,31 @@ Comparison: Comparing strings for equality or lexicographical order.
 Length: Getting the length of a string using size() or length().
 Conversion: Converting to C-style strings using c_str().
 Here is a simple example of using std::string:
+
+#include <iostream>
+#include <string>
+
+int main() {
+    // Create a string
+    std::string greeting = "Hello";
+
+    // Concatenate strings
+    greeting += ", World!";
+
+    // Access characters
+    char exclamation = greeting[12]; // Access the '!' character
+
+    // Get the length of the string
+    std::size_t length = greeting.length();
+
+    // Print the string and its length
+    std::cout << greeting << " (Length: " << length << ")" << std::endl;
+
+    // Compare strings
+    if (greeting == "Hello, World!") {
+        std::cout << "The greeting is correct." << std::endl;
+    }
+
+    return 0;
+}
+
