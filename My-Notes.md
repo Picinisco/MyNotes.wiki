@@ -44,3 +44,6 @@ int main() {
     return 0;
 }
 
+In this example, we use std::string to create and manipulate a string, access its characters, get its length, and compare it with another string.
+
+std::string is defined in the <string> header file, so you need to include that header in your program to use it. It is part of the C++ Standard Library, which also includes other useful classes for handling various types of data.
