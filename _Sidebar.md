@@ -1,31 +1,45 @@
-#include <Eigen/Dense>
 #include <iostream>
 #include <vector>
 
-// Function to apply a simple moving average low pass filter
-std::vector<double> lowPassFilter(const std::vector<double>& input, int windowSize) {
-    int n = input.size();
-    std::vector<double> output(n, 0.0);
-    Eigen::VectorXd window = Eigen::VectorXd::Zero(windowSize);
-    
-    for (int i = 0; i < n; ++i) {
-        window[i % windowSize] = input[i];
-        int count = std::min(windowSize, i + 1);
-        output[i] = window.sum() / count;
+// Define a structure to hold the filter state
+struct LowPassFilter {
+    double alpha;
+    double previousOutput;
+
+    // Constructor to initialize the filter parameters
+    LowPassFilter(double cutoffFrequency, double samplingRate) : previousOutput(0.0) {
+        double dt = 1.0 / samplingRate;
+        double RC = 1.0 / (2 * 3.14159265358979323846 * cutoffFrequency);
+        alpha = dt / (RC + dt);
     }
-    
-    return output;
-}
+
+    // Process a single sample
+    double process(double input) {
+        double output = previousOutput + alpha * (input - previousOutput);
+        previousOutput = output;
+        return output;
+    }
+};
 
 int main() {
-    std::vector<double> signal = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0};
-    int windowSize = 3;
-    
-    std::vector<double> filteredSignal = lowPassFilter(signal, windowSize);
-    
+    // Example usage
+    std::vector<double> signal = {0, 1, 0, 1, 0, 1, 0};  // Input signal
+    double cutoffFrequency = 0.1;  // Cutoff frequency in Hz
+    double samplingRate = 1.0;  // Sampling rate in Hz
+
+    LowPassFilter filter(cutoffFrequency, samplingRate);
+    std::vector<double> filteredSignal;
+
+    for (double sample : signal) {
+        filteredSignal.push_back(filter.process(sample));
+    }
+
+    // Print the filtered signal
+    std::cout << "Filtered Signal: ";
     for (double value : filteredSignal) {
         std::cout << value << " ";
     }
-    
+    std::cout << std::endl;
+
     return 0;
 }
